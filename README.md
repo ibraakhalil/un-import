@@ -1,36 +1,92 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Un-Import
 
-## Getting Started
+A developer tool to identify and safely remove unused files in React/Next.js projects.
 
-First, run the development server:
+![Next.js](https://img.shields.io/badge/Next.js-16-black)
+![TypeScript](https://img.shields.io/badge/TypeScript-5-blue)
+![License](https://img.shields.io/badge/License-MIT-green)
+
+## Features
+
+- 🔍 **Smart Scanning** - Analyzes imports across all `.ts`, `.tsx`, `.js`, `.jsx` files
+- 🛡️ **Safe Deletion** - Files moved to bin with 30-day retention (not permanently deleted)
+- ♻️ **Easy Restore** - One-click restore to original location
+- ⚡ **Entry Point Aware** - Never marks Next.js files (`page.tsx`, `layout.tsx`, etc.) as unused
+
+## Quick Start
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+# Install dependencies
+bun install
+
+# Start development server
+bun run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000)
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Usage
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. Enter your project path (e.g., `C:\Projects\my-app`)
+2. Click **Scan Project**
+3. Review detected unused files
+4. Select files and click **Move to Bin**
+5. Use the **Bin** tab to restore or permanently delete
 
-## Learn More
+## How It Works
 
-To learn more about Next.js, take a look at the following resources:
+The scanner analyzes your project by:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+1. Collecting all source files (excluding `node_modules`, `.next`, etc.)
+2. Parsing import statements (ES6, dynamic imports, CommonJS)
+3. Building a dependency graph
+4. Identifying files not imported anywhere
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### Protected Files
 
-## Deploy on Vercel
+These are never marked as unused:
+- `page.tsx/jsx/ts/js`
+- `layout.tsx/jsx/ts/js`
+- `route.tsx/jsx/ts/js`
+- `*.config.*` files
+- `index.*` (barrel exports)
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Tech Stack
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- **Framework**: Next.js 16
+- **Language**: TypeScript
+- **Styling**: Tailwind CSS 4
+- **Runtime**: Bun
+
+## Project Structure
+
+```
+app/
+├── api/
+│   ├── scan/route.ts      # Scan endpoint
+│   ├── bin/route.ts       # Bin operations
+│   └── restore/route.ts   # Restore endpoint
+├── components/
+│   ├── Scanner.tsx        # Path input UI
+│   ├── FileList.tsx       # Unused files list
+│   ├── BinView.tsx        # Bin management
+│   └── ConfirmModal.tsx   # Confirmation dialogs
+├── lib/
+│   ├── scanner.ts         # Import analysis logic
+│   └── bin.ts             # Bin operations
+├── page.tsx               # Main UI
+└── globals.css            # Styles
+```
+
+## Bin Location
+
+Deleted files are stored in:
+```
+~/.un-import-bin/
+```
+
+Each file includes metadata (original path, deletion time, expiry).
+
+## License
+
+MIT
