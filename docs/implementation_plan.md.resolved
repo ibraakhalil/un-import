@@ -1,0 +1,99 @@
+# Un-Import: Unused Files Detection Tool
+
+A fullstack Next.js application to identify and safely remove unused files, components, and functions in React/Next.js projects.
+
+## User Review Required
+
+> [!TIP]
+> **Safe Deletion with Bin** - Files are moved to a bin folder (not permanently deleted) with 30-day retention. Each file retains metadata for easy restoration.
+
+> [!NOTE]
+> **Detection Strategy** - The tool will scan for:
+> 1. Files not imported anywhere in the project
+> 2. Exported components/functions not used elsewhere
+> 3. Common patterns: [.tsx](file:///c:/Users/IBRAHIM%20KHALIL/Documents/un-import/app/page.tsx), [.ts](file:///c:/Users/IBRAHIM%20KHALIL/Documents/un-import/next-env.d.ts), `.jsx`, `.js` files in `src/`, `app/`, `components/`, `lib/`, `utils/` directories
+
+---
+
+## Proposed Changes
+
+### Frontend Components
+
+#### [MODIFY] [page.tsx](file:///c:/Users/IBRAHIM%20KHALIL/Documents/un-import/app/page.tsx)
+- Modern UI with tabs: **Scanner** | **Bin**
+- Scanner tab: Project path input, scan button, unused files list, move-to-bin button
+- Bin tab: View deleted files with metadata, restore/permanent delete options
+- Statistics summary and loading states
+
+#### [NEW] [components/Scanner.tsx](file:///c:/Users/IBRAHIM%20KHALIL/Documents/un-import/app/components/Scanner.tsx)
+- Project path input with folder icon
+- Scan button and results display
+
+#### [NEW] [components/FileList.tsx](file:///c:/Users/IBRAHIM%20KHALIL/Documents/un-import/app/components/FileList.tsx)
+- Unused files with checkboxes, file icons, select all functionality
+
+#### [NEW] [components/BinView.tsx](file:///c:/Users/IBRAHIM%20KHALIL/Documents/un-import/app/components/BinView.tsx)
+- Display deleted files with metadata (original path, deletion time, days remaining)
+- Restore button (moves file back to original location)
+- Permanent delete option
+
+#### [NEW] [components/ConfirmModal.tsx](file:///c:/Users/IBRAHIM%20KHALIL/Documents/un-import/app/components/ConfirmModal.tsx)
+- Reusable confirmation modal for move-to-bin and permanent delete
+
+---
+
+### Backend API Routes
+
+#### [NEW] [api/scan/route.ts](file:///c:/Users/IBRAHIM%20KHALIL/Documents/un-import/app/api/scan/route.ts)
+- POST: Scan project and return unused files list
+
+#### [NEW] [api/bin/route.ts](file:///c:/Users/IBRAHIM%20KHALIL/Documents/un-import/app/api/bin/route.ts)
+- POST: Move files to bin with metadata
+- GET: List all files in bin with metadata
+- DELETE: Permanently delete files from bin
+
+#### [NEW] [api/restore/route.ts](file:///c:/Users/IBRAHIM%20KHALIL/Documents/un-import/app/api/restore/route.ts)
+- POST: Restore files from bin to original location
+
+---
+
+### Core Logic
+
+#### [NEW] [lib/scanner.ts](file:///c:/Users/IBRAHIM%20KHALIL/Documents/un-import/app/lib/scanner.ts)
+- `scanProject(projectPath)` - Find all source files
+- `analyzeImports(files)` - Parse imports/exports
+- `findUnusedFiles(files, imports)` - Identify unused files
+
+#### [NEW] [lib/bin.ts](file:///c:/Users/IBRAHIM%20KHALIL/Documents/un-import/app/lib/bin.ts)
+- Bin location: `~/.un-import-bin/` (user home directory)
+- Metadata stored in `metadata.json` per file:
+  ```json
+  {
+    "originalPath": "/path/to/project/components/Unused.tsx",
+    "deletedAt": "2025-12-17T18:30:00Z",
+    "expiresAt": "2026-01-16T18:30:00Z",
+    "projectPath": "/path/to/project"
+  }
+  ```
+- Auto-cleanup: Files older than 30 days are permanently deleted
+
+---
+
+### Styling
+
+#### [MODIFY] [globals.css](file:///c:/Users/IBRAHIM%20KHALIL/Documents/un-import/app/globals.css)
+- Dark mode glassmorphism design
+- Tab navigation styles
+- Animations for loading/transitions
+
+---
+
+## Verification Plan
+
+### Manual Testing
+1. **Scan**: Enter project path → verify unused files detected
+2. **Move to Bin**: Select files → confirm → verify moved to bin folder with metadata
+3. **View Bin**: Switch to Bin tab → verify files appear with correct metadata
+4. **Restore**: Select file in bin → restore → verify file returns to original location
+5. **Permanent Delete**: Select file in bin → permanent delete → verify file removed
+6. **Error Handling**: Test invalid paths, permission errors

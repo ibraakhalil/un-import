@@ -1,0 +1,29 @@
+# Un-Import: Unused Files Detection Tool
+
+## Tasks
+
+### Planning Phase
+- [x] Explore existing project structure
+- [x] Create implementation plan with bin feature
+- [x] Get user approval
+
+### Frontend Implementation
+- [x] Create modern UI with Scanner and Bin tabs
+- [x] Build Scanner component with path input
+- [x] Build FileList component with checkboxes
+- [x] Build BinView component with restore/delete options
+- [x] Add loading states, error handling, animations
+
+### Backend Implementation
+- [x] Create scan API route
+- [x] Create bin API route (move, list, permanent delete)
+- [x] Create restore API route
+- [x] Implement scanner logic (file traversal, import analysis)
+- [x] Implement bin logic (metadata storage, auto-cleanup)
+
+### Verification
+- [x] Test scanning functionality
+- [x] Test move-to-bin functionality
+- [x] Test restore functionality
+- [x] Test permanent delete
+- [x] Handle edge cases

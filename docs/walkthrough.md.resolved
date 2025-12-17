@@ -1,0 +1,69 @@
+# Un-Import: Unused Files Detection Tool - Walkthrough
+
+## Overview
+
+Built a fullstack Next.js application that identifies and safely removes unused files in React/Next.js projects.
+
+## Key Features
+
+| Feature | Description |
+|---------|-------------|
+| **Smart Scanning** | Analyzes imports across all source files |
+| **Entry Point Awareness** | Never marks Next.js entry points (page.tsx, layout.tsx, etc.) as unused |
+| **Safe Deletion** | Files moved to bin with 30-day retention |
+| **Restore** | One-click restore to original location |
+| **Metadata Tracking** | Original path, deletion time, days remaining |
+
+---
+
+## Demo
+
+### Scanner Interface
+![Scanner UI with project path input and scan results](scan_results_1765975548132.png)
+
+### Application Recording
+![Demo of the Un-Import tool in action](un_import_demo_1765975512894.webp)
+
+---
+
+## Architecture
+
+```mermaid
+graph TD
+    A["Frontend (page.tsx)"] --> B["Scanner Component"]
+    A --> C["BinView Component"]
+    B --> D["/api/scan"]
+    C --> E["/api/bin"]
+    C --> F["/api/restore"]
+    D --> G["lib/scanner.ts"]
+    E --> H["lib/bin.ts"]
+    F --> H
+    H --> I["~/.un-import-bin/"]
+```
+
+---
+
+## Files Created
+
+| File | Purpose |
+|------|---------|
+| [page.tsx](file:///c:/Users/IBRAHIM%20KHALIL/Documents/un-import/app/page.tsx) | Main UI with tabs |
+| [Scanner.tsx](file:///c:/Users/IBRAHIM%20KHALIL/Documents/un-import/app/components/Scanner.tsx) | Path input and scan trigger |
+| [FileList.tsx](file:///c:/Users/IBRAHIM%20KHALIL/Documents/un-import/app/components/FileList.tsx) | Unused files display |
+| [BinView.tsx](file:///c:/Users/IBRAHIM%20KHALIL/Documents/un-import/app/components/BinView.tsx) | Bin management |
+| [scanner.ts](file:///c:/Users/IBRAHIM%20KHALIL/Documents/un-import/app/lib/scanner.ts) | Import analysis logic |
+| [bin.ts](file:///c:/Users/IBRAHIM%20KHALIL/Documents/un-import/app/lib/bin.ts) | Bin operations |
+| [/api/scan](file:///c:/Users/IBRAHIM%20KHALIL/Documents/un-import/app/api/scan/route.ts) | Scan endpoint |
+| [/api/bin](file:///c:/Users/IBRAHIM%20KHALIL/Documents/un-import/app/api/bin/route.ts) | Bin CRUD |
+| [/api/restore](file:///c:/Users/IBRAHIM%20KHALIL/Documents/un-import/app/api/restore/route.ts) | Restore endpoint |
+
+---
+
+## Validation Results
+
+✅ Scanner UI loads correctly  
+✅ Project path input works  
+✅ Scan detects unused files (3 found in test)  
+✅ Results display with file info and sizes  
+✅ Bin tab switches correctly  
+✅ All lint errors resolved
